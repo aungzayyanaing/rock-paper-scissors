@@ -77,6 +77,9 @@ function play(player, button) {
 
     playerScoreEl.textContent = playerScore;
     computerScoreEl.textContent = computerScore;
+    // The scoreboard is not a live region, so include the score in the
+    // result announcement; otherwise it changes silently for AT users.
+    resultEl.textContent += " Score: you " + playerScore + ", computer " + computerScore + ".";
 
     if (round >= TOTAL_ROUNDS) {
       const final = playerScore === computerScore
