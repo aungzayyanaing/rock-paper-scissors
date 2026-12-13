@@ -4,6 +4,8 @@ A single-player Rock Paper Scissors game in plain HTML, CSS, and JavaScript. You
 
 ## Play
 
+**Live demo:** https://aungzayyanaing.github.io/rock-paper-scissors/
+
 Open `index.html` in any browser, or serve the folder:
 
 ```bash
