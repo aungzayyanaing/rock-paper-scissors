@@ -131,3 +131,13 @@ buttons.forEach((button) => {
   button.addEventListener("click", () => play(button.dataset.choice, button));
 });
 document.getElementById("reset").addEventListener("click", reset);
+
+
+// One held Enter press must count as one activation. Without this, key
+// repeat re-triggers whichever button focus returns to after a reveal,
+// auto-playing rounds and finally resetting the finished match.
+[...buttons, document.getElementById("reset")].forEach((button) => {
+  button.addEventListener("keydown", (event) => {
+    if (event.repeat && event.key === "Enter") event.preventDefault();
+  });
+});
