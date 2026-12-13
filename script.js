@@ -38,6 +38,7 @@ function outcome(player, computer) {
 function play(player, button) {
   if (playing || gameOver) return;
   playing = true;
+  const restoreFocus = button.matches(":focus-visible");
   setButtons(true);
   playerHand.textContent = "✊";
   computerHand.textContent = "✊";
@@ -93,10 +94,10 @@ function play(player, button) {
     revealTimer = null;
     playing = false;
     setButtons(gameOver);
-    // Disabling the focused choice button drops focus to the body, so
-    // restore it to the chosen button (or Play again at match end) unless
-    // the user already moved focus elsewhere during the shake.
-    if (document.activeElement === document.body) {
+    // Disabling the focused choice button drops focus to the body. Restore
+    // it only for a keyboard player (:focus-visible) who hasn't tabbed
+    // away; mouse/touch focus shows no ring, so Space would replay/reset.
+    if (restoreFocus && document.activeElement === document.body) {
       (gameOver ? document.getElementById("reset") : button).focus({
         preventScroll: true,
       });
