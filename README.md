@@ -21,7 +21,7 @@ python3 -m http.server 8000
 - Both hands shake three times, then reveal at the same moment, just like a real shoot. The choice buttons are disabled while the hands are shaking.
 - The winning hand glows gold. The match result — win, lose, or tie overall — shows after round 5.
 - Each round is added to a round history list, showing what you and the computer played and the result.
-- **Play again** resets the score, round, and history.
+- **Play again** resets the score, round, and history, even mid-match.
 
 ## Scope
 
