@@ -35,7 +35,7 @@ function outcome(player, computer) {
   return BEATS[player] === computer ? "win" : "lose";
 }
 
-function play(player) {
+function play(player, button) {
   if (playing || gameOver) return;
   playing = true;
   setButtons(true);
@@ -93,6 +93,14 @@ function play(player) {
     revealTimer = null;
     playing = false;
     setButtons(gameOver);
+    // Disabling the focused choice button drops focus to the body, so
+    // restore it to the chosen button (or Play again at match end) unless
+    // the user already moved focus elsewhere during the shake.
+    if (document.activeElement === document.body) {
+      (gameOver ? document.getElementById("reset") : button).focus({
+        preventScroll: true,
+      });
+    }
   }, 1400);
 }
 
@@ -120,6 +128,6 @@ function reset() {
 }
 
 buttons.forEach((button) => {
-  button.addEventListener("click", () => play(button.dataset.choice));
+  button.addEventListener("click", () => play(button.dataset.choice, button));
 });
 document.getElementById("reset").addEventListener("click", reset);
