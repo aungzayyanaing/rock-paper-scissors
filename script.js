@@ -49,7 +49,7 @@ function play(player, button) {
   resultEl.textContent = "Rock… paper… scissors…";
   resultEl.className = "result";
 
-  // The shake animation runs 3 x 0.45s, then both hands reveal.
+// The shake runs 3 x 0.45s, then both hands reveal; with reduced motion the shake is disabled in CSS, so reveal at once instead of locking the buttons for a shake that never plays.
   revealTimer = setTimeout(() => {
     const computer = CHOICES[Math.floor(Math.random() * CHOICES.length)];
     playerHand.classList.remove("shaking");
@@ -105,7 +105,7 @@ function play(player, button) {
         preventScroll: true,
       });
     }
-  }, 1400);
+  }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400);
 }
 
 function reset() {
