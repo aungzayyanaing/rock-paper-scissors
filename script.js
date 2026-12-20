@@ -146,11 +146,11 @@ document.getElementById("reset").addEventListener("click", (event) => {
 });
 
 
-// One held Enter press must count as one activation. Without this, key
-// repeat re-triggers whichever button focus returns to after a reveal,
-// auto-playing rounds and finally resetting the finished match.
+// One held Enter or Space press must count as one activation. Without
+// this, repeats re-trigger the button focus returns to after a reveal
+// (held Space arms it; releasing clicks it), replaying or resetting.
 [...buttons, document.getElementById("reset")].forEach((button) => {
   button.addEventListener("keydown", (event) => {
-    if (event.repeat && event.key === "Enter") event.preventDefault();
+    if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
   });
 });
