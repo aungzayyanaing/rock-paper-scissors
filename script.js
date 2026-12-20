@@ -134,7 +134,14 @@ function reset() {
 buttons.forEach((button) => {
   button.addEventListener("click", () => play(button.dataset.choice, button));
 });
-document.getElementById("reset").addEventListener("click", reset);
+// After a keyboard reset, move focus to the first choice so the next round
+// can start at once. Mouse/touch resets keep focus where it is, so Space
+// or Enter cannot immediately play rock by accident.
+document.getElementById("reset").addEventListener("click", (event) => {
+  const keyboard = event.currentTarget.matches(":focus-visible");
+  reset();
+  if (keyboard) buttons[0].focus({ preventScroll: true });
+});
 
 
 // One held Enter press must count as one activation. Without this, key
