@@ -103,9 +103,7 @@ function play(player, button) {
     // it only for a keyboard player (:focus-visible) who hasn't tabbed
     // away; mouse/touch focus shows no ring, so Space would replay/reset.
     if (restoreFocus && document.activeElement === document.body) {
-      (gameOver ? document.getElementById("reset") : button).focus({
-        preventScroll: true,
-      });
+      (gameOver ? document.getElementById("reset") : button).focus();
     }
   }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400);
 }
@@ -142,7 +140,7 @@ buttons.forEach((button) => {
 document.getElementById("reset").addEventListener("click", (event) => {
   const keyboard = event.currentTarget.matches(":focus-visible");
   reset();
-  if (keyboard) buttons[0].focus({ preventScroll: true });
+  if (keyboard) buttons[0].focus();
 });
 
 
