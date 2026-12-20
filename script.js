@@ -88,6 +88,8 @@ function play(player, button) {
           ? "You win the match!"
           : "Computer wins the match!";
       resultEl.textContent += ` ${final}`;
+      // Color by match outcome, not the last round.
+      resultEl.className = "result " + (playerScore > computerScore ? "win" : playerScore < computerScore ? "lose" : "draw");
       roundEl.textContent = TOTAL_ROUNDS;
       gameOver = true;
     } else {
