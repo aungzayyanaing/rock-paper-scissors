@@ -39,7 +39,8 @@ function outcome(player, computer) {
 function play(player, button) {
   if (playing || gameOver) return;
   playing = true;
-  const restoreFocus = button.matches(":focus-visible");
+  const focusedButton = buttons.find((choiceButton) => choiceButton === document.activeElement);
+  const restoreFocus = focusedButton && focusedButton.matches(":focus-visible");
   setButtons(true);
   playerHand.textContent = "✊";
   computerHand.textContent = "✊";
