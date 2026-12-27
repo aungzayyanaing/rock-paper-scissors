@@ -155,3 +155,15 @@ document.getElementById("reset").addEventListener("click", (event) => {
     if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
   });
 });
+
+// Keyboard shortcuts documented in the README: 1/2/3 pick a hand, R resets.
+document.addEventListener("keydown", (event) => {
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  const index = ["1", "2", "3"].indexOf(event.key);
+  if (index !== -1) {
+    const button = buttons[index];
+    play(button.dataset.choice, button);
+  } else if (event.key.toLowerCase() === "r") {
+    reset();
+  }
+});
