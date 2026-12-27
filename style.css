@@ -83,3 +83,15 @@ h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 8px; letter-spacing: -1px;
 
 
 
+
+@media print {
+  body { background: #fff; color: #111; }
+  .subtitle, .label, .hand-card p, .history h2, .history ol { color: #333; }
+  .scoreboard, .hand, .choice { background: #fff; border-color: #999; }
+  .choice { color: #111; }
+  .round, .vs, .result.draw { color: #7a5b00; }
+  .result.win { color: #137333; }
+  .result.lose { color: #b3261e; }
+  .hand.winner { box-shadow: none; outline: 4px solid #7a5b00; }
+  .reset { background: #fff; border: 1px solid #111; color: #111; }
+}
