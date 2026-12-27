@@ -39,7 +39,8 @@ function outcome(player, computer) {
 function play(player, button) {
   if (playing || gameOver) return;
   playing = true;
-  const restoreFocus = button.matches(":focus-visible");
+  const focusedButton = buttons.find((choiceButton) => choiceButton === document.activeElement);
+  const restoreFocus = focusedButton && focusedButton.matches(":focus-visible");
   setButtons(true);
   playerHand.textContent = "✊";
   computerHand.textContent = "✊";
@@ -104,7 +105,7 @@ function play(player, button) {
     // it only for a keyboard player (:focus-visible) who hasn't tabbed
     // away; mouse/touch focus shows no ring, so Space would replay/reset.
     if (restoreFocus && document.activeElement === document.body) {
-      (gameOver ? document.getElementById("reset") : button).focus();
+      (gameOver ? document.getElementById("reset") : focusedButton).focus();
     }
   }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400);
 }
