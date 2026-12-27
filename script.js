@@ -136,7 +136,7 @@ function reset() {
 }
 
 buttons.forEach((button) => {
-  button.addEventListener("click", () => play(button.dataset.choice, button));
+  button.addEventListener("click", () => play(button.dataset.choice));
 });
 // After a keyboard reset, move focus to the first choice so the next round
 // can start at once. Mouse/touch resets keep focus where it is, so Space
