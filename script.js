@@ -23,6 +23,7 @@ const playerScoreEl = document.getElementById("player-score");
 const computerScoreEl = document.getElementById("computer-score");
 const roundEl = document.getElementById("round");
 const resultEl = document.getElementById("result");
+const matchResultEl = document.getElementById("match-result");
 const historyEl = document.getElementById("history");
 const buttons = [...document.querySelectorAll(".choice")];
 
@@ -87,9 +88,9 @@ function play(player, button) {
         : playerScore > computerScore
           ? "You win the match!"
           : "Computer wins the match!";
-      resultEl.textContent += ` ${final}`;
+      matchResultEl.textContent = `${final}`;
       // Color by match outcome, not the last round.
-      resultEl.className = "result " + (playerScore > computerScore ? "win" : playerScore < computerScore ? "lose" : "draw");
+      matchResultEl.className = "result " + (playerScore > computerScore ? "win" : playerScore < computerScore ? "lose" : "draw");
       roundEl.textContent = TOTAL_ROUNDS;
       gameOver = true;
     } else {
@@ -128,6 +129,8 @@ function reset() {
   historyEl.innerHTML = "";
   resultEl.textContent = "Pick your weapon below.";
   resultEl.className = "result";
+  matchResultEl.textContent = "";
+  matchResultEl.className = "result";
   setButtons(false);
 }
 
