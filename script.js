@@ -36,7 +36,7 @@ function outcome(player, computer) {
   return BEATS[player] === computer ? "win" : "lose";
 }
 
-function play(player, button) {
+function play(player) {
   if (playing || gameOver) return;
   playing = true;
   const focusedButton = buttons.find((choiceButton) => choiceButton === document.activeElement);
@@ -163,7 +163,7 @@ document.addEventListener("keydown", (event) => {
   const index = ["1", "2", "3"].indexOf(event.key);
   if (index !== -1) {
     const button = buttons[index];
-    play(button.dataset.choice, button);
+    play(button.dataset.choice);
   } else if (event.key.toLowerCase() === "r") {
     reset();
     if (!buttons.includes(document.activeElement)) buttons[0].focus();
