@@ -34,3 +34,12 @@ python3 -m http.server 8000
 - `style.css` — dark arena styling, shake and glow animations
 - `script.js` — game logic, random computer choice, scoring, and round history
 - `LICENSE` — MIT License
+
+## Accessibility
+
+- The choice buttons are real buttons with text labels, so they work with a keyboard as well as a mouse or touch; the decorative hand emoji are hidden from assistive technology.
+- Round results are announced through a polite live region, and the final match result through an assertive one, so screen reader users hear each outcome without hunting for it.
+- The shake and glow animations are turned off when the system requests reduced motion, and the page adapts to forced-colors mode (such as Windows High Contrast).
+
+
+
