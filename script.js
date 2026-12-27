@@ -167,5 +167,5 @@ document.addEventListener("keydown", (event) => {
   } else if (event.key.toLowerCase() === "r") {
     reset();
     if (!buttons.includes(document.activeElement)) buttons[0].focus();
-}
-  )}
+  }    
+});
